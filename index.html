@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فحص أمان النظام</title>
+    <style>
+        body { background-color: #000; color: #0f0; font-family: monospace; text-align: center; padding-top: 50px; }
+        .btn-start { background: #0f0; color: #000; border: none; padding: 15px 30px; font-size: 20px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        #log { margin-top: 20px; font-size: 18px; text-align: right; display: inline-block; width: 85%; }
+    </style>
+</head>
+<body>
+    <div id="setup">
+        <h2>نظام فحص أمان الهاتف 📱</h2>
+        <p>بسبب الرياح القوية في ورقلة، قد يتأثر استقبال البيانات. اضغط لبدء فحص الأمان.</p>
+        <button class="btn-start" onclick="startPrank()">بدء الفحص الآن</button>
+    </div>
+    <div id="prank-area" style="display:none;">
+        <h1 id="header">جاري الدخول إلى ملفات النظام...</h1>
+        <div id="log"></div>
+    </div>
+    <audio id="beep" src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3"></audio>
+    <audio id="laugh" src="https://www.soundjay.com/human/sounds/laughter-01.mp3"></audio>
+    <script>
+        function startPrank() {
+            document.getElementById('setup').style.display = 'none';
+            document.getElementById('prank-area').style.display = 'block';
+            const logs = [
+                "جاري الوصول إلى سجل المكالمات...",
+                "تم العثور على 1500 صورة.. جاري الرفع ✅",
+                "تحميل بيانات البطارية...",
+                "جاري تهيئة مسح الذاكرة بالكامل...",
+                "تم اختراق الجهاز بنجاح!"
+            ];
+            let i = 0;
+            const logDiv = document.getElementById("log");
+            const interval = setInterval(() => {
+                if (i < logs.length) {
+                    logDiv.innerHTML += "<p>> " + logs[i] + "</p>";
+                    document.getElementById("beep").play();
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.body.style.backgroundColor = "white";
+                        document.body.innerHTML = "<h1 style='color:red; font-size:50px;'>😂😂😂</h1>" +
+                                                 "<h2 style='color:black; padding: 20px;'>شاركت معنا في كاميرا كاشي نتاع رمضان!</h2>" +
+                                                 "<p style='color:blue; font-size:20px;'>صح رمضانك يا صديقي!</p>";
+                        document.getElementById("laugh").play();
+                    }, 2000);
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
